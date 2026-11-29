@@ -413,7 +413,7 @@
             <p>
               This was a university group project to let a VR headset control a robot arm
               that draws on a real canvas, translating what you draw in Unity into real
-              strokes from a physical UR3 arm. My part was the XR side. I got a Meta Quest 2
+              strokes from a physical UR3e arm. My part was the XR side. I got a Meta Quest 2
               controller driving the arm, with full control over both the simulated and
               physical hardware. I built the control pipeline end to end, using a custom
               authority filter and MoveIt Servo.
@@ -426,7 +426,7 @@
                 <source src="videos/xr-drawing-demo.mp4" type="video/mp4">
               </video>
             </div>
-            <p class="video-caption">VR teleop driving the real UR3 to draw on the canvas, live at a lab demo.</p>
+            <p class="video-caption">VR teleop driving the real UR3e to draw on the canvas, live at a lab demo.</p>
           </div>
         </div>
       </section>
@@ -434,7 +434,7 @@
       <section class="section reveal" id="capabilities">
         <h2>What it does now</h2>
         <p>
-          Hand pose from a Quest 2 controller in Unity drives a real UR3 arm through MoveIt
+          Hand pose from a Quest 2 controller in Unity drives a real UR3e arm through MoveIt
           Servo, via an authority filter handling anchor-based delta control, workspace
           clamping, and mode switching. NORMAL mode gives full-range teleop. PRECISION mode
           tightens the gains for close-up work, with a detach-and-nudge mode for fine
@@ -470,7 +470,7 @@
           <li>Gains were too aggressive for real hardware, causing oscillation and overshoot. Retuned down significantly.</li>
           <li>Missing settle delay meant the hand anchor latched before Unity finished its position snap, teleporting the arm on teleop enable. Fixed with a short delay.</li>
           <li>
-            First confirmed control on physical UR3 hardware.
+            First confirmed control on physical UR3e hardware.
             <div class="video-block">
               <div class="video-frame">
                 <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
@@ -552,7 +552,7 @@
               <p>
                 Gains that worked fine in simulation caused visible
                 oscillation and overshoot the moment the pipeline ran against the physical
-                UR3. URSim's simulated arm just followed commands instantly; the real one
+                UR3e. URSim's simulated arm just followed commands instantly; the real one
                 had actual actuator latency, so the same gain that looked stable in
                 simulation overshot and corrected on real hardware instead of settling.
                 Fixed by reducing the linear gain and the arm's max speed substantially,
@@ -671,7 +671,7 @@
             <div class="phase-body">
               <h3>A robot that was rotated 180&deg; from the math</h3>
               <p>
-                The physical UR3 was mounted rotated 180&deg; around its base from what the
+                The physical UR3e was mounted rotated 180&deg; around its base from what the
                 original software assumed. That rotation got propagated into the ROS launch
                 config, workspace bounds, canvas plane values, but not into the actual
                 Unity-to-ROS coordinate conversion formulas. So the position and rotation
@@ -716,7 +716,7 @@
           <div class="status-text">
             <p>
               End to end, the system works on real hardware, a Quest 2
-              controller drives a physical UR3 arm through MoveIt Servo, with NORMAL and
+              controller drives a physical UR3e arm through MoveIt Servo, with NORMAL and
               PRECISION modes plus a detach-and-nudge mode for fine positioning. Canvas
               plane calibration and the PRECISION pen-down behaviour are tuned and working
               for the current physical setup.
@@ -747,7 +747,7 @@
         </p>
         <p class="tools">
           Built with ROS2 and MoveIt Servo (real-time arm control), Unity and the
-          ROS-TCP-Connector (XR operator interface and the bridge to ROS), a UR3 robot arm
+          ROS-TCP-Connector (XR operator interface and the bridge to ROS), a UR3e robot arm
           with URSim and Docker (hardware and simulation), and a Meta Quest 2 headset via
           OpenXR (VR runtime).
         </p>

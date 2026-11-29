@@ -455,9 +455,9 @@
         <p>
           The current version is capable of moving a sequence of three objects, one at a time,
           between shelves. What it's carrying changes how it acts during navigation, with
-          different shapes and weights calling for different behaviour around obstacles. The
-          hope is to have robot-to-robot cooperation working in a future implementation, for
-          objects too heavy or complex for a single robot to handle alone.
+          different shapes and weights calling for different behaviour around obstacles. Two robots carrying one object too heavy for either alone
+          already works in a scripted demo. The next step is getting that working inside the
+          Nav2 pipeline.
         </p>
       </section>
 
@@ -514,15 +514,15 @@
               <li>Switched the whole navigation system to ROS2's Nav2 after a hard software crash with the first approach.</li>
               <li>Nav2's default driving curved instead of going straight &mdash; built a custom controller that only turns or drives, never both.</li>
               <li>Built the first full pickup-carry-drop task; fixed a chain of bugs, including one where a correction command was silently overwritten every tick.</li>
-              <li>Chased an obstacle-reading bug into a real disagreement with the user &mdash; flagged as unresolved, to be re-checked from scratch.</li>
-              <li>Re-verified everything from real sensor data; found a genuine missing-collision bug an earlier session had wrongly ruled out.</li>
+              <li>Chased an obstacle-reading bug that couldn't be pinned down &mdash; flagged as unresolved, to be re-checked from scratch.</li>
+              <li>Re-verified everything from real sensor data; found a genuine missing-collision bug that had been wrongly ruled out earlier.</li>
               <li>Fixed that bug, then hit a runaway replanning loop (3,000+ cycles) &mdash; traced to two safety settings disagreeing with each other.</li>
               <li class="milestone">Milestone 1 &mdash; fixed the replanning conflict, redesigned the platform's self-correction, and got the full pickup-to-drop-off sequence working live for the first time.</li>
             </ol>
 
             <ol start="18">
-              <li>Cleanup session, then found the depth cameras themselves were unreliable &mdash; replaced them with a more accurate sensing method after real investigation.</li>
-              <li>Extended pickup/carry to different-shaped objects; investigated (didn't fully solve) reacting to obstacles that appear mid-route; partly fixed objects slipping off during fast turns.</li>
+              <li>General cleanup, then found the depth cameras themselves were unreliable &mdash; replaced them with a more accurate sensing method after real investigation.</li>
+              <li>Extended pickup/carry to different-shaped objects; investigated reacting to obstacles that appear mid-route, later confirmed working live; partly fixed objects slipping off during fast turns.</li>
             </ol>
           </div>
         </div>
@@ -740,7 +740,7 @@
             </p>
             <p>
               Main sensing is done using PhysX, as a way to imitate lidar without being too
-              expensive. Lidar itself was tested in an earlier session, but was opted out due to
+              expensive. Lidar itself was tested earlier, but was opted out due to
               memory cost.
             </p>
             <p>
@@ -753,7 +753,7 @@
             <p><strong>Next steps:</strong></p>
             <ul>
               <li>Camera-based shelf identification</li>
-              <li>Robot-to-robot cooperation for heavier objects</li>
+              <li>Two-robot carrying inside the Nav2 pipeline. It already works in a scripted demo.</li>
               <li>Developing the environment into something closer to an actual warehouse</li>
               <li>AI implementation, direction still undecided, possibly around how the robot judges where to place an unusual or oddly shaped object</li>
               <li>Adding shelves with multiple height levels</li>
@@ -804,7 +804,7 @@
           fixing it closed a 22cm gap to 6cm. The lift force itself needed empirical retuning.
           It's calibrated so three of four payload objects can be lifted solo, and the heaviest
           requires two robots working together. That turned a physics constraint into the
-          reason the swarm coordination exists at all.
+          reason the multi-robot cooperation exists at all.
         </p>
         <p class="tools">
           Built with Pygame (2D prototype and transport simulation), ROS2 and Nav2 (navigation

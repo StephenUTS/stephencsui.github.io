@@ -368,7 +368,7 @@
               carry it to a basket. I trained the segmentation CNN, built and tuned the
               policy training pipeline including the fix that let a policy learn approach
               and carry as separate behaviors instead of blending both, and used Isaac
-              Lab's Mimic tool to turn a handful of human demos into the data those models
+              Lab's Mimic tool to turn recorded human demos into the data those models
               trained on, porting that whole pipeline from a teammate's Windows-only setup
               to Linux along the way.
             </p>
@@ -406,7 +406,7 @@
         </p>
         <p>
           The policies that actually run in the final demo came from Isaac Lab's Mimic
-          pipeline rather than reinforcement learning. You record a handful of human
+          pipeline rather than reinforcement learning. You record a set of human
           demonstrations by teleoperating the arm, Mimic replays and randomizes them
           into hundreds of synthetic trajectories, and a small MLP is trained on those
           trajectories through behavior cloning. I ported this whole pipeline from a
@@ -423,9 +423,9 @@
           <div class="chart-block">
             <div class="chart-frame">
               <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-              <img src="air2-mimic-pipeline.png" alt="Mimic generation quality per tool: brush 97% clean, pliers 72% clean, screwdriver 95% clean, each generated from 80 human demos.">
+              <img src="air2-mimic-pipeline.png" alt="Mimic generation quality per tool: brush 97% clean, pliers 72% clean, screwdriver 95% clean. Brush 80 raw demos to 1000 generated, pliers 80 to 713, screwdriver 67 to 844.">
             </div>
-            <p class="chart-caption">Mimic-generated demo quality per tool, from the same handful of human demos each.</p>
+            <p class="chart-caption">Mimic-generated demo quality per tool, raw demos in and generated demos out.</p>
           </div>
           <div class="chart-block">
             <div class="chart-frame">
@@ -606,8 +606,7 @@
                 that the training data was dominated by a handful of near zero dwell
                 steps at the very start of every demo, before the arm actually started
                 moving, and that was teaching the policy to output near zero whenever it
-                saw a fresh reset. Down weighting those steps in the loss, a fix credited
-                to both of us, had no measurable effect at all.
+                saw a fresh reset. Down weighting those steps in the loss had no measurable effect at all.
               </p>
               <p>
                 The actual problem was further upstream. The data generation step itself
